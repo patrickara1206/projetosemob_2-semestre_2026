@@ -60,7 +60,7 @@ class _AppShellState extends State<AppShell> {
                                       Brightness.light,
                                 ),
                               ),
-                              widget.child,
+                              RepaintBoundary(child: widget.child),
                             ],
                           ),
                         ),

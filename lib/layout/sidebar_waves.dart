@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 
 /// Decorative ribbons painted independently of the navigation controls.
 class SidebarWaves extends StatefulWidget {
@@ -23,6 +24,25 @@ class _SidebarWavesState extends State<SidebarWaves>
     duration: const Duration(seconds: 18),
   );
 
+  final _paintPhase = ValueNotifier<double>(0);
+  int _lastPaintMicroseconds = -50000;
+
+  @override
+  void initState() {
+    super.initState();
+    _motion.addListener(_schedulePaint);
+  }
+
+  void _schedulePaint() {
+    final elapsed = _motion.lastElapsedDuration?.inMicroseconds ?? 0;
+    // Decorative motion needs fewer frames than scrolling and user input.
+    if (elapsed < _lastPaintMicroseconds ||
+        elapsed - _lastPaintMicroseconds >= 50000) {
+      _lastPaintMicroseconds = elapsed;
+      _paintPhase.value = _motion.value;
+    }
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -35,7 +55,9 @@ class _SidebarWavesState extends State<SidebarWaves>
 
   @override
   void dispose() {
+    _motion.removeListener(_schedulePaint);
     _motion.dispose();
+    _paintPhase.dispose();
     super.dispose();
   }
 
@@ -46,7 +68,7 @@ class _SidebarWavesState extends State<SidebarWaves>
         child: RepaintBoundary(
           child: CustomPaint(
             painter: _WavePainter(
-              _motion,
+              _paintPhase,
               horizontal: widget.horizontal,
               lightBackground: widget.lightBackground,
             ),
@@ -58,7 +80,7 @@ class _SidebarWavesState extends State<SidebarWaves>
 }
 
 class _WavePainter extends CustomPainter {
-  final Animation<double> motion;
+  final ValueListenable<double> motion;
   final bool horizontal;
   final bool lightBackground;
   _WavePainter(
@@ -84,8 +106,8 @@ class _WavePainter extends CustomPainter {
           : horizontal
           ? 5.0 + ribbon * 3
           : 14.0 + ribbon * 7;
-      for (var step = 0; step <= 72; step++) {
-        final t = step / 72;
+      for (var step = 0; step <= 36; step++) {
+        final t = step / 36;
         final y = horizontal
             ? size.height *
                       (lightBackground
@@ -127,7 +149,9 @@ class _WavePainter extends CustomPainter {
           ..color = const Color(
             0xFF428AFF,
           ).withValues(alpha: lightBackground ? 0.045 : 0.055)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 18),
+          ..maskFilter = lightBackground
+              ? null
+              : const MaskFilter.blur(BlurStyle.normal, 8),
       );
       canvas.drawPath(
         fill,
