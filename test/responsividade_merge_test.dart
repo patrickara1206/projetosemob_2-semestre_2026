@@ -52,12 +52,12 @@ void main() {
         );
         await tester.pump(const Duration(milliseconds: 500));
         expect(find.byType(Sidebar).hitTestable(), findsNothing);
-        expect(find.text('SEMOB-SCS'), findsOneWidget);
+        expect(find.text('SancaBus'), findsOneWidget);
         await tester.tap(find.text('MENU'));
         await tester.pump(const Duration(milliseconds: 500));
         expect(find.byType(Sidebar), findsOneWidget);
         expect(find.text('Machine Learning'), findsNothing);
-        expect(find.text('SEMOB-SCS').hitTestable(), findsOneWidget);
+        expect(find.text('SancaBus').hitTestable(), findsOneWidget);
         await tester.tap(find.text('MENU'));
         await tester.pump(const Duration(milliseconds: 500));
         expect(find.byType(Sidebar).hitTestable(), findsNothing);
