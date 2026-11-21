@@ -103,7 +103,7 @@ class SemobApp extends StatelessWidget {
       valueListenable: temaNotifier,
       builder: (context, modo, child) {
         return MaterialApp.router(
-          title: 'SEMOB-SCS',
+          title: 'SancaBus - SEMOB',
           debugShowCheckedModeBanner: false,
           theme: buildTheme(),
           darkTheme: buildTheme(brightness: Brightness.dark),

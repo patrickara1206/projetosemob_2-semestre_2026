@@ -154,7 +154,7 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(height: 20),
 
                   const Text(
-                    'SEMOB-SCS',
+                    'SancaBus',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 26,
@@ -166,7 +166,7 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(height: 6),
 
                   const Text(
-                    'Inteligência em Transportes',
+                    'SEMOB - Secretaria de Mobilidade Urbana.',
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 14, color: Colors.grey),
                   ),

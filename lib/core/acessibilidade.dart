@@ -94,11 +94,11 @@ class AcessibilidadeLayer extends StatelessWidget {
         return Stack(
           children: [
             Positioned.fill(child: app),
-            // Fora do filtro, para o botão ficar sempre legível.
-            const Positioned(
+            // Controle flutuante acima do rodape, sem reservar espaco na tela.
+            Positioned(
               left: 16,
-              bottom: 16,
-              child: _PainelAcessibilidade(),
+              bottom: (mq.size.width < 900 ? 88 : 56) + mq.padding.bottom,
+              child: const _PainelAcessibilidade(),
             ),
           ],
         );

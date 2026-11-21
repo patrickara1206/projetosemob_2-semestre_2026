@@ -153,7 +153,7 @@ class _SiteHeader extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'SEMOB-SCS',
+                                'SancaBus',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
@@ -164,7 +164,7 @@ class _SiteHeader extends StatelessWidget {
                               ),
                               if (!narrow)
                                 const Text(
-                                  'Gestão de Mobilidade',
+                                  'Secretaria de Mobilidade Urbana',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
@@ -203,7 +203,7 @@ class _Footer extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              '© ${DateTime.now().year} SEMOB-SCS - Inteligência em Transportes.',
+              '© ${DateTime.now().year} SancaBus - Secretaria de Mobilidade Urbana.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 11,
@@ -232,7 +232,7 @@ class _Footer extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              '© ${DateTime.now().year} SEMOB-SCS - Inteligência em Transportes. '
+              '© ${DateTime.now().year} SancaBus - Secretaria de Mobilidade Urbana. '
               'Todos os direitos reservados.',
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
