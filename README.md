@@ -1,103 +1,131 @@
-# SEMOB-SCS
+<div align="center">
 
-Dashboard de operação de transporte de São Caetano do Sul, com interface
-Flutter, API FastAPI e persistência no Supabase.
+# 🚌 SancaBus
 
-## Organização do projeto
+### Dashboard de operação do transporte público de São Caetano do Sul
 
-```text
-lib/
-  core/           Tema, estado compartilhado e utilitários
-  layout/         Cabeçalho, menu e estrutura das páginas
-  models/         Modelos de dados da interface
-  pages/          Telas da aplicação
-  services/       Acesso à API
-  widgets/        Componentes reutilizáveis e gráficos
-backend/
-  app/
-    core/         Configurações dos relatórios
-    database/     Conexão com o banco
-    readers/      Leitura dos arquivos importados
-    repositories/ Acesso aos dados
-    routes/       Endpoints e validação dos filtros
-    services/     Regras de negócio e agregações
-scripts/          Inicialização local
-test/             Testes Flutter, Python e JavaScript
-assets/           Imagens da aplicação
-```
+![Flutter](https://img.shields.io/badge/Flutter-Web-02569B?logo=flutter&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3FCF8E?logo=supabase&logoColor=white)
 
-As pastas de plataforma (`android`, `ios`, `web`, `windows`, `linux` e
-`macos`) mantêm a estrutura do Flutter.
+</div>
 
-## Execução no Windows
+---
 
-1. Tenha Python e Flutter disponíveis no computador.
-2. Copie `backend/.env.example` para `backend/.env` e configure
-   `SUPABASE_URL` e `SUPABASE_KEY`.
-3. Na raiz do projeto, execute:
+## Sobre o projeto
 
-   ```powershell
-   .\INICIAR-SEMOB.cmd
-   ```
+O **SancaBus** foi desenvolvido no 2º semestre de 2026 para a Secretaria de Mobilidade Urbana de São Caetano do Sul.
 
-O iniciador prepara o ambiente Python, inicia a API em
-`http://127.0.0.1:8000` e a interface em `http://127.0.0.1:8080`.
-Mantenha o terminal aberto durante o uso. Ao encerrar, o iniciador para
-somente o backend que ele próprio abriu.
+Os dados da operação dos ônibus chegam em vários relatórios HTML separados. O sistema importa esses relatórios, salva tudo no banco e mostra os dados em gráficos e indicadores.
 
-Para abrir o navegador manualmente:
+O front-end foi feito em **Flutter** e roda no navegador. O back-end é uma API em **Python com FastAPI**, e os dados ficam no **Supabase**.
 
-```powershell
-.\INICIAR-SEMOB.cmd -Device web-server
-```
+---
 
-Se necessário, informe o SDK ou portas alternativas:
+## Funcionalidades
+
+- **Login** com e-mail e senha;
+- **Visão geral** com os principais indicadores;
+- **Operação**: viagens, quilometragem, ocorrências e faixas horárias;
+- **Passageiros**: demanda por horário e por categoria tarifária;
+- **Financeiro**: receita, subsídio, repasses e custos;
+- **Machine Learning**: detecção de anomalias nos dados;
+- **Importação** de relatórios HTML, um por vez ou em `.zip`;
+- **Configurações**: exportação de dados e acessibilidade.
+
+Todas as telas podem ser filtradas pelo histórico **total**, por **mês** ou por **quinzena**.
+
+---
+
+## Instalação
+
+### 1. Instale os programas
+
+- [Git](https://git-scm.com/download/win)
+- [Python 3](https://www.python.org/downloads/): na instalação, marque **"Add Python to PATH"**
+- [Flutter](https://docs.flutter.dev/get-started/install/windows/web)
+- Google Chrome
+
+Para conferir, rode no PowerShell:
 
 ```powershell
-.\INICIAR-SEMOB.cmd -FlutterSdk "C:\src\flutter" -ApiPort 8004 -WebPort 8084
+git --version
+python --version
+flutter --version
 ```
 
-Credenciais, ambiente virtual, logs e configurações de `.semob-local/`
-são locais e permanecem ignorados pelo Git.
-
-## API e filtros
-
-A documentação interativa fica em `http://127.0.0.1:8000/docs`.
-As rotas de resumo aceitam `escopo=total`, `escopo=mes` ou
-`escopo=quinzena`. Os dois últimos exigem `mes` no formato `AAAA-MM`.
-
-Exemplo: `/dashboard/overview?escopo=mes&mes=2026-08`.
-
-`/financeiro/overview` inclui a série `dias_financeiros`.
-`/financeiro/dashboard` oferece também busca e paginação.
-Meses sem dados retornam indicadores ausentes e séries vazias.
-
-## Convenções de manutenção
-
-- Use `dart format lib test` para a formatação Dart.
-- Use quatro espaços para indentação Python e dois para Dart e YAML,
-  conforme `.editorconfig`.
-- Mantenha widgets reutilizáveis em `lib/widgets`, chamadas HTTP em
-  `lib/services` e regras de negócio em `backend/app/services`.
-- Mantenha o acesso ao banco em `backend/app/repositories`.
-- Preserve contratos da API, nomes dos campos e regras de cálculo em
-  alterações exclusivamente visuais ou de formatação.
-- Não versione credenciais, ambientes virtuais ou arquivos de compilação.
-
-## Validação
-
-Com as dependências preparadas:
+### 2. Clone o repositório
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s test -p '*test.py'
-node --test test/web_bootstrap_test.js
-flutter analyze
-flutter test
-flutter build web
+git clone https://github.com/patrickara1206/projetosemob_2-semestre_2026.git
+cd projetosemob_2-semestre_2026
 ```
 
-Os testes de API usam simulações do banco e não gravam registros no
-Supabase. Alguns testes legados de filtros ainda fazem referência à API
-anterior de `PeriodoNotifier`; o teste de cor de anomalias também precisa
-ser reconciliado com a implementação atual. Uma alteração de formatação
-não modifica esses comportamentos para ocultar falhas.
+### 3. Configure o `.env`
+
+```powershell
+Copy-Item backend\.env.example backend\.env
+```
+
+Abra o `backend\.env` e coloque os dados do Supabase. Eles ficam em **Project Settings → API**:
+
+```env
+SUPABASE_URL=https://SEU-PROJETO.supabase.co
+SUPABASE_KEY=SUA_CHAVE
+```
+
+> ⚠️ Nunca suba o `.env` para o GitHub.
+
+---
+
+## Execução
+
+Na pasta do projeto, rode:
+
+```powershell
+.\INICIAR-SEMOB.cmd
+```
+
+O script cria o ambiente Python, instala as dependências, liga a API e abre o sistema no Chrome. Na primeira vez, isso demora alguns minutos.
+
+> Deixe o terminal aberto enquanto usa o sistema. Para encerrar, aperte `Ctrl + C`.
+
+### Execução manual
+
+Se preferir rodar sem o script, use dois terminais.
+
+**API:**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+cd backend
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+**Interface:**
+
+```powershell
+flutter pub get
+flutter run -d chrome --web-port=8080 --dart-define=API_URL=http://127.0.0.1:8000
+```
+
+---
+
+## Equipe
+
+- Ayanna Christine Silva de Sousa
+- Felipe Salero Idalgo
+- Jordana Barbosa Balestrin
+- Julia Bolzan Gnan
+- Julio Murata
+- Patrick Araujo dos Santos
+
+---
+
+<div align="center">
+
+**SancaBus** · Projeto do 2º semestre de 2026
+
+</div>
