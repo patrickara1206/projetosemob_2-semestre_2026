@@ -110,4 +110,59 @@ class ImportacaoService {
 
     return json;
   }
+
+  Future<Map<String, dynamic>> iniciarZip() async {
+    final arquivo = await FilePicker.pickFile(
+      type: FileType.custom,
+      allowedExtensions: ['zip'],
+    );
+
+    if (arquivo == null) {
+      throw Exception('Nenhum ZIP selecionado.');
+    }
+
+    final bytes = await arquivo.readAsBytes();
+
+    final uri = Uri.parse(
+      '${DashboardService.baseUrl}/importacao/lote/zip/iniciar',
+    );
+
+    final request = http.MultipartRequest('POST', uri);
+
+    request.files.add(
+      http.MultipartFile.fromBytes('arquivo', bytes, filename: arquivo.name),
+    );
+
+    final response = await request.send();
+    final corpo = await response.stream.bytesToString();
+
+    final json = jsonDecode(corpo) as Map<String, dynamic>;
+
+    if (response.statusCode != 200) {
+      throw Exception(
+        json['detail']?.toString() ?? 'Erro ao iniciar importação.',
+      );
+    }
+
+    return json;
+  }
+
+  Future<Map<String, dynamic>> consultarZip(String jobId) async {
+    final uri = Uri.parse(
+      '${DashboardService.baseUrl}/importacao/lote/zip/status/$jobId',
+    );
+
+    final response = await http.get(uri);
+
+    final json =
+        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+
+    if (response.statusCode != 200) {
+      throw Exception(
+        json['detail']?.toString() ?? 'Erro ao consultar progresso.',
+      );
+    }
+
+    return json;
+  }
 }

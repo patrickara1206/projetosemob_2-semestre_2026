@@ -5,6 +5,13 @@ from fastapi import (
     HTTPException,
 )
 
+
+from app.services.importacao_job_service import (
+    iniciar_importacao_zip,
+    consultar_importacao,
+)
+
+
 from app.services.importacao_service import (
     importar_relatorio,
     importar_zip,
@@ -15,6 +22,38 @@ router = APIRouter(
     prefix="/importacao",
     tags=["Importação"],
 )
+
+
+@router.post("/lote/zip/iniciar")
+async def iniciar_zip(
+    arquivo: UploadFile = File(...),
+):
+    conteudo = await arquivo.read()
+
+    try:
+        return iniciar_importacao_zip(
+            arquivo.filename or "relatorios.zip",
+            conteudo,
+        )
+
+    except ValueError as erro:
+        raise HTTPException(
+            status_code=400,
+            detail=str(erro),
+        )
+
+
+@router.get("/lote/zip/status/{job_id}")
+def status_zip(job_id: str):
+    resultado = consultar_importacao(job_id)
+
+    if resultado is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Importação não encontrada.",
+        )
+
+    return resultado
 
 
 @router.post("/lote/zip")
@@ -105,3 +144,5 @@ async def importar_arquivo(
             status_code=500,
             detail=str(erro),
         )
+        
+
